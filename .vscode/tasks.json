@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup: create .venv and install",
+      "type": "shell",
+      "command": "bash scripts/setup.sh",
+      "windows": { "command": "powershell -ExecutionPolicy Bypass -File scripts/setup.ps1" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run dashboard",
+      "type": "shell",
+      "command": ".venv/bin/streamlit run app.py",
+      "windows": { "command": ".venv\\Scripts\\streamlit.exe run app.py" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Run tests",
+      "type": "shell",
+      "command": ".venv/bin/python -m pytest tests -q",
+      "windows": { "command": ".venv\\Scripts\\python.exe -m pytest tests -q" },
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}

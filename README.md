@@ -27,3 +27,12 @@ streamlit run app.py
 - EBITDA, Adj. EBITDA, unlevered FCF, NOPAT, ROIC and NWC are own analysis, not reported by Microsoft. FCF uses a tax rate excluding TCJA (FY18) and IP-transfer (FY19, FY22) items, and NWC excludes capex payables.
 
 To reuse for another company, replace the CSVs in `data/` with the same columns.
+
+## Working in VS Code + Claude Code
+1. Open the folder in VS Code (`File → Open Folder…`) and accept the recommended extensions (Python, Ruff, Claude Code).
+2. Run the setup once: `Terminal → Run Task… → Setup: create .venv and install` (or `bash scripts/setup.sh` / `scripts\setup.ps1`).
+3. Select the interpreter `.venv` when VS Code asks (or `Ctrl/Cmd+Shift+P → Python: Select Interpreter`).
+4. Press **F5** (“Streamlit: run dashboard”) – the app opens at http://localhost:8501 with the debugger attached.
+5. Tests: `Terminal → Run Task… → Run tests`, or the Testing panel.
+
+Claude Code reads `CLAUDE.md` (project rules and commands) and `.claude/settings.json` (pre-approved commands). Custom commands: `/check` (tests + KPI tie-out) and `/new-company <TICKER> <FY>` (rebuild for another company).

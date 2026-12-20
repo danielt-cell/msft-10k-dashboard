@@ -3,6 +3,7 @@
 Everything here mirrors the 10K_Deck_Spec.md calculation dictionary, so the dashboard and the
 PowerPoint deck show the same numbers.
 """
+
 from pathlib import Path
 
 import pandas as pd
